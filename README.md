@@ -143,11 +143,13 @@ schedule:
 
 > **GitHub Actions 공식 문서** — The `schedule` event can be delayed during periods of high loads. **High load times include the start of every hour.** To decrease the chance of delay, schedule your workflow to run at a different time of the hour.
 
-정시 정각은 전 세계 workflow 가 동시에 몰리는 시각이라 schedule 이 **누락·지연**되는 경우가 많습니다. 17분으로 옮기면 부하가 완화돼 더 안정적으로 실행됩니다. 그래도 GitHub Actions schedule 은 보장된 정각 실행이 아니므로, 워크플로에는 실제 KST 실행 시각을 로그로 남깁니다. 지연되더라도 하루 1회 수집과 카카오 발송은 진행합니다.
+정시 정각은 전 세계 workflow 가 동시에 몰리는 시각이라 schedule 이 **누락·지연**되는 경우가 많습니다. 17분으로 옮기면 부하가 완화돼 더 안정적으로 실행됩니다. 그래도 GitHub Actions schedule 은 보장된 정각 실행이 아니므로, 워크플로에는 실제 KST 실행 시각을 로그로 남깁니다. 지연되더라도 하루 1회 수집은 진행합니다.
 
 ### 카카오 OAuth 자동 갱신 (GitHub Actions)
 
-Actions는 매 발송 전에 `KAKAO_REFRESH_TOKEN`으로 access token을 새로 발급합니다. 따라서 `KAKAO_ACCESS_TOKEN`은 등록하지 않아도 됩니다. 필요한 값은 `KAKAO_REFRESH_TOKEN`, `KAKAO_REST_API_KEY`와 (카카오 앱에서 Client Secret 사용이 켜진 경우) `KAKAO_CLIENT_SECRET`입니다.
+현재 GitHub Actions의 카카오 시황 발송은 일시 중지되어 있습니다. 발송을 재개하려면 유효한 `KAKAO_REFRESH_TOKEN`을 등록하고 `.github/workflows/collect.yml`에서 카카오 발송과 갱신 토큰 저장 두 단계의 주석을 해제하세요.
+
+발송을 재개하면 Actions는 매 발송 전에 `KAKAO_REFRESH_TOKEN`으로 access token을 새로 발급합니다. 따라서 `KAKAO_ACCESS_TOKEN`은 등록하지 않아도 됩니다. 필요한 값은 `KAKAO_REFRESH_TOKEN`, `KAKAO_REST_API_KEY`와 (카카오 앱에서 Client Secret 사용이 켜진 경우) `KAKAO_CLIENT_SECRET`입니다.
 
 카카오가 refresh 응답으로 새 refresh token을 돌려줄 수 있습니다. 이를 다음 Actions 실행에도 유지하려면 GitHub Secret `KAKAO_SECRETS_PAT`에 해당 저장소의 Actions secrets 쓰기 권한이 있는 fine-grained PAT를 등록하세요. 워크플로가 새 `KAKAO_REFRESH_TOKEN`을 자동으로 덮어씁니다. 이 PAT가 없더라도 해당 실행의 발송은 정상 진행됩니다.
 
